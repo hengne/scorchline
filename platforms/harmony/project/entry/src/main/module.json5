@@ -1,0 +1,11 @@
+{
+  "module": {
+    "name": "entry", "type": "entry", "description": "$string:app_desc", "mainElement": "EntryAbility", "deviceTypes": ["default", "tablet"], "deliveryWithInstall": true, "installationFree": false, "pages": "$profile:main_pages",
+    // The game is fully offline. The system Web component needs this permission to open an https-style address, which is answered from rawfile.
+    "requestPermissions": [{ "name": "ohos.permission.INTERNET" }],
+    "abilities": [{
+      "name": "EntryAbility", "srcEntry": "./ets/entryability/EntryAbility.ets", "description": "$string:app_desc", "icon": "$media:app_icon", "label": "$string:label", "startWindowIcon": "$media:app_icon", "startWindowBackground": "$color:ink", "exported": true, "orientation": "auto_rotation_landscape",
+      "skills": [{ "entities": ["entity.system.home"], "actions": ["action.system.home"] }]
+    }]
+  }
+}

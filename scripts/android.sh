@@ -1,0 +1,6 @@
+#!/bin/bash
+# Signed release APK (and a debuggable one for tests). The signing key is generated once and stays in platforms/android/keystore (not in git).
+set -e; R="$(cd "$(dirname "$0")/.." && pwd)"; V=1.0.0; T=${DEVTOOLS:-$HOME/devtools}; A=$R/platforms/android; JH=$(find $T/jdk-17 -name javac -path "*bin*" | head -1); export JAVA_HOME=${JH%/bin/javac} ANDROID_HOME=$T/android-sdk GRADLE_USER_HOME=$T/gradle-home
+K=$A/keystore; if [ ! -f $K/release.jks ]; then mkdir -p $K; P=$(head -c 24 /dev/urandom | base64 | tr -dc A-Za-z0-9); (umask 077; printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=scorchline\n' $P $P > $K/key.properties); $JAVA_HOME/bin/keytool -genkeypair -keystore $K/release.jks -storetype PKCS12 -alias scorchline -keyalg RSA -keysize 3072 -validity 12000 -dname "CN=Scorchline" -storepass:file <(printf %s $P) -keypass:file <(printf %s $P) 2>/dev/null; chmod 600 $K/*; fi
+cp $R/game/dist/index.html $A/app/src/main/assets/index.html; cd $A; $T/gradle-8.11.1/gradle-8.11.1/bin/gradle -q --no-daemon assembleRelease assembleDebug
+mkdir -p $R/release; cp app/build/outputs/apk/release/app-release.apk $R/release/Scorchline-$V-Android.apk; $T/android-sdk/build-tools/35.0.0/apksigner verify --verbose $R/release/Scorchline-$V-Android.apk | grep -E '^Verifie(s|d using v[23])'; ls -la $R/release/Scorchline-$V-Android.apk

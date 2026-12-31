@@ -1,0 +1,16 @@
+// Spoken lines [zh, en, fr]. Shared by the game (chat text) and voice/make.mjs (Doubao TTS).
+export const LANGS = ['zh', 'en', 'fr'];
+const spot = (zh, en, fr) => [`发现敌人，${zh}！`, `Enemy spotted, ${en}!`, `Ennemi repéré, ${fr}\u00a0!`];
+export const RADIO = { // teammates
+  spot_tsp: spot('T 出生点', 'T spawn', 'base T'), spot_csp: spot('CT 出生点', 'CT spawn', 'base CT'), spot_a: spot('A 点', 'A site', 'site A'), spot_b: spot('B 点', 'B site', 'site B'), spot_al: spot('A 大道', 'A long', 'grande allée A'), spot_as: spot('A 小道', 'A short', 'petit passage A'), spot_mid: spot('中路', 'middle', 'au milieu'), spot_bd: spot('B 门', 'B doors', 'portes B'), spot_bt: spot('B 隧道', 'B tunnels', 'tunnels B'), spot_low: spot('下水道', 'lower tunnels', 'tunnel du bas'), spot_ar: spot('A 坡', 'A ramp', 'rampe A'),
+  he: ['扔手雷了！', 'Frag out!', 'Grenade\u00a0!'], flash: ['闪光弹，注意回避！', 'Flashbang, look away!', 'Flash, détournez les yeux\u00a0!'], smoke: ['烟雾弹！', 'Smoke out!', 'Fumigène\u00a0!'],
+  reload: ['换弹，掩护我！', 'Reloading, cover me!', 'Je recharge, couvrez-moi\u00a0!'], hit: ['我中弹了，需要支援！', "I'm hit, need backup!", 'Je suis touché, à l’aide\u00a0!'], down: ['干掉一个！', 'Got one!', 'Un de moins\u00a0!'], nice: ['打得漂亮！', 'Nice shot!', 'Joli tir\u00a0!'], man: ['有队友倒下了！', 'Man down!', 'Homme à terre\u00a0!'],
+};
+export const RADIO_T = { planA: ['C4 在我这，这回合打 A 点！', "I've got the bomb. We hit A this round!", 'J’ai la bombe. On attaque le site A\u00a0!'], planB: ['C4 在我这，这回合打 B 点！', "I've got the bomb. We hit B this round!", 'J’ai la bombe. On attaque le site B\u00a0!'], go: ['走走走！', 'Go, go, go!', 'Allez, allez, allez\u00a0!'], planting: ['我在安放 C4，掩护我！', "I'm planting the bomb, cover me!", 'Je pose la bombe, couvrez-moi\u00a0!'], bdrop: ['C4 掉了，快去捡！', 'Bomb is down, pick it up!', 'La bombe est à terre, ramassez-la\u00a0!'], bget: ['C4 我拿到了。', "I've got the bomb.", 'J’ai récupéré la bombe.'] };
+export const RADIO_CT = { hold: ['守住位置，别让他们安放！', "Hold your positions. Don't let them plant!", 'Tenez vos positions, empêchez-les de poser la bombe\u00a0!'], defusing: ['我在拆除 C4，掩护我！', "I'm defusing, cover me!", 'Je désamorce la bombe, couvrez-moi\u00a0!'] };
+export const ANN = { // announcer
+  go: ['行动开始。', 'Move out.', 'C’est parti.'], plantedA: ['C4 已安放，A 点。', 'The bomb has been planted at A.', 'La bombe a été posée sur le site A.'], plantedB: ['C4 已安放，B 点。', 'The bomb has been planted at B.', 'La bombe a été posée sur le site B.'], defused: ['C4 已拆除。', 'The bomb has been defused.', 'La bombe a été désamorcée.'], bomb10: ['十秒后爆炸，立即撤离！', 'Ten seconds to detonation. Get clear!', 'Explosion dans dix secondes, éloignez-vous\u00a0!'],
+  ctwin: ['反恐精英获胜。', 'Counter-Terrorists win.', 'Les antiterroristes gagnent.'], twin: ['恐怖分子获胜。', 'Terrorists win.', 'Les terroristes gagnent.'], half: ['半场结束，交换阵营。', 'Halftime. Switching sides.', 'Mi-temps. Changement de camp.'], tdm: ['团队死斗，开始！', 'Team deathmatch. Begin!', 'Match à mort par équipe. Commencez\u00a0!'], last: ['你是最后一人。', 'You are the last one standing.', 'Vous êtes le dernier survivant.'],
+  win: ['比赛胜利！', 'Victory!', 'Victoire\u00a0!'], lose: ['比赛失败。', 'Defeat.', 'Défaite.'], draw: ['平局。', 'Draw.', 'Égalité.'],
+};
+export const ALL = { ...RADIO, ...RADIO_T, ...RADIO_CT };

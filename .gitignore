@@ -1,0 +1,16 @@
+node_modules/
+build/
+release/
+game/dist/
+game/test/shots/
+platforms/android/keystore/
+platforms/android/.gradle/
+platforms/android/local.properties
+platforms/harmony/.hvigor/
+platforms/harmony/oh_modules/
+__pycache__/
+_废弃/
+platforms/android/app/build/
+platforms/android/app/src/main/assets/index.html
+platforms/harmony/keystore/
+platforms/ios/Scorchline/index.html

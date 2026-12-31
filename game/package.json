@@ -1,0 +1,19 @@
+{
+  "name": "scorchline",
+  "version": "1.0.0",
+  "description": "Scorchline - 3D tactical shooter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/smoke.mjs"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1"
+  },
+  "author": "Hengne Li <lihengne@gmail.com>"
+}

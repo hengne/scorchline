@@ -1,0 +1,9 @@
+{
+  "name": "scorchline-packaging",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@electron/packager": "^18.4.4"
+  },
+  "author": "Hengne Li <lihengne@gmail.com>"
+}

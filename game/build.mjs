@@ -1,0 +1,8 @@
+// Bundles everything into one self-contained index.html (works from file://, WebView and http).
+import { build } from 'esbuild'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const root = path.dirname(fileURLToPath(import.meta.url)), src = f => fs.readFileSync(path.join(root, 'src', f), 'utf8');
+const r = await build({ entryPoints: [path.join(root, 'src/main.js')], bundle: true, minify: true, write: false, format: 'iife', target: ['es2020', 'safari15', 'chrome90'], legalComments: 'none', charset: 'utf8' });
+const js = r.outputFiles[0].text.replace(/<\/script/gi, '<\\/script'), out = path.join(root, 'dist'); fs.mkdirSync(out, { recursive: true });
+const V = {}; for (const l of ['zh', 'en', 'fr']) { V[l] = {}; const d = path.join(root, 'voice', l); if (fs.existsSync(d)) for (const f of fs.readdirSync(d).sort()) if (f.endsWith('.mp3')) V[l][f.slice(0, -4)] = fs.readFileSync(path.join(d, f)).toString('base64'); } const voice = 'window.__V=' + JSON.stringify(V); console.log('voice clips', Object.values(V).map(v => Object.keys(v).length).join(' / '));
+const mit = fs.readFileSync(path.join(root, 'node_modules/three/LICENSE'), 'utf8').trim(), note = `<!--\nScorchline / 灼沙防线 / Ligne Ardente\n© 2026 Hengne Li <lihengne@gmail.com>\n\nIncludes three.js (https://threejs.org):\n${mit}\n-->\n`;
+const html = src('index.html').replace('<title>', () => note + '<title>').replace('/*CSS*/', () => src('style.css')).replace('/*VOICE*/', () => voice).replace('/*JS*/', () => js); fs.writeFileSync(path.join(out, 'index.html'), html); console.log('dist/index.html', (html.length / 1024).toFixed(0) + ' KB');

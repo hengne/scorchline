@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Scorchline</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Scorchline">
+<meta name="theme-color" content="#14150f">
+<!--PWA-->
+<style>/*CSS*/</style>
+</head>
+<body data-state="load">
+<canvas id="view"></canvas>
+<div id="loading"><h1 data-t="title">Scorchline</h1><p data-t="loading"></p></div>
+
+<div id="hud">
+  <div id="white"></div><div id="hurt"></div>
+  <div id="scope"><i></i><b></b></div>
+  <div id="cross"><i></i><i></i><i></i><i></i><s></s></div><div id="hitm"><i></i><i></i></div><div id="dirs"></div>
+  <canvas id="radar" width="300" height="300"></canvas><div id="place"></div>
+  <div id="top"><div class="CT"><span id="aCT" class="al"></span><strong id="sCT">0</strong></div><div id="timer">0:00</div><div class="T"><strong id="sT">0</strong><span id="aT" class="al"></span></div></div>
+  <div id="feed"></div><div id="chat"></div><div id="fps"></div>
+  <div id="banner"><h2 id="bTitle"></h2><p id="bSub"></p></div>
+  <div id="killnote"></div><div id="deathbox"></div><div id="spec"></div><div id="prompt"></div>
+  <div id="prog"><span id="progT"></span><div id="progB"></div></div>
+  <div id="stat"><div id="hpBox"><label data-t="hp"></label><strong id="hp">100</strong><div class="bar" id="hpBar"></div></div><div id="arBox"><label data-t="armor"></label><u data-t="helm"></u><strong id="ar">0</strong><div class="bar" id="arBar"></div></div></div>
+  <div id="money"></div><div id="buyHint"><kbd>B</kbd> <span data-t="buy"></span></div>
+  <div id="ammoBox"><span id="wname"></span><strong id="ammo"></strong><span id="res"></span></div>
+  <div id="slots"></div>
+</div>
+
+<div id="touch">
+  <div id="joy"><div id="nub"></div></div>
+  <button class="tb" data-b="fire2" data-al="b_fire"><svg viewBox="0 0 24 24"><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/><circle cx="12" cy="12" r="3"/></svg></button>
+  <button class="tb" data-b="fire" data-al="b_fire"><svg viewBox="0 0 24 24"><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/><circle cx="12" cy="12" r="3"/></svg></button>
+  <button class="tb" data-b="scope" id="bScope" data-t="b_scope"></button><button class="tb" data-b="jump" data-t="b_jump"></button><button class="tb" data-b="duck" data-t="b_duck"></button><button class="tb" data-b="reload" data-t="b_reload"></button>
+  <button class="tb" data-b="next" data-t="b_next"></button><button class="tb" data-b="nade" data-t="b_nade"></button><button class="tb" data-b="use" id="bUse" data-t="b_use"></button>
+  <button class="tb sm" data-b="buy" data-t="buy"></button><button class="tb sm" data-b="score" data-t="b_score"></button><button class="tb sm" data-b="pause" data-t="b_pause"></button>
+</div>
+
+<div id="buy" hidden><div class="box"><header><h2 data-t="buyTitle"></h2><strong id="buyMoney"></strong><button id="buyClose" data-t="close"></button></header><div id="buyGrid"></div></div></div>
+<div id="board" hidden></div>
+
+<main id="menu">
+  <header><h1 data-t="title">Scorchline</h1><p data-t="tag"></p><div class="langs" role="group" data-al="lang"><button data-lang-btn="zh" lang="zh">中文</button><button data-lang-btn="en" lang="en">English</button><button data-lang-btn="fr" lang="fr">Français</button></div></header>
+  <nav><button data-tab="play" class="on" data-t="tabPlay"></button><button data-tab="set" data-t="tabSet"></button><button data-tab="help" data-t="tabHelp"></button></nav>
+  <div class="tab" id="tab-play">
+    <fieldset><legend data-t="map"></legend><button data-map="dust" data-t="m_dust"></button><button data-map="yard" data-t="m_yard"></button></fieldset>
+    <fieldset><legend data-t="mode"></legend><button data-mode="defuse" data-t="defuse"></button><button data-mode="tdm" data-t="tdm"></button></fieldset>
+    <fieldset><legend data-t="side"></legend><button data-team="auto" data-t="auto"></button><button data-team="CT" data-t="CT"></button><button data-team="T" data-t="T"></button></fieldset>
+    <fieldset><legend data-t="diff"></legend><button data-diff="easy" data-t="easy"></button><button data-diff="normal" data-t="normal"></button><button data-diff="hard" data-t="hard"></button><button data-diff="expert" data-t="expert"></button></fieldset>
+    <fieldset><legend data-t="size"></legend><button data-size="3">3</button><button data-size="5">5</button><button data-size="8">8</button></fieldset>
+  </div>
+  <div class="tab" id="tab-set" hidden>
+    <label class="row"><span data-t="nick"></span> <input id="sName" type="text" maxlength="12" data-ph="me"></label>
+    <label class="row"><span data-t="sens"></span> <input id="sSens" type="range" min=".1" max="4" step=".05"><output id="sSensV"></output></label>
+    <label class="row"><span data-t="tsens"></span> <input id="sTsens" type="range" min=".3" max="3" step=".05"><output id="sTsensV"></output></label>
+    <label class="row"><span data-t="vol"></span> <input id="sVol" type="range" min="0" max="1" step=".05"><output id="sVolV"></output></label>
+    <label class="row"><span data-t="voice"></span> <input id="sVoice" type="range" min="0" max="1" step=".05"><output id="sVoiceV"></output></label>
+    <label class="row"><span data-t="fov"></span> <input id="sFov" type="range" min="60" max="95" step="1"><output id="sFovV"></output></label>
+    <fieldset><legend data-t="quality"></legend><button data-quality="low" data-t="qlow"></button><button data-quality="medium" data-t="qmed"></button><button data-quality="high" data-t="qhigh"></button></fieldset>
+    <label class="row chk"><input id="sAssist" type="checkbox"> <span data-t="assist"></span></label><label class="row chk"><input id="sAuto" type="checkbox"> <span data-t="autofire"></span></label><label class="row chk"><input id="sFps" type="checkbox"> <span data-t="showfps"></span></label>
+  </div>
+  <div class="tab" id="tab-help" data-h="help" hidden></div>
+  <button id="play" data-t="play"></button>
+</main>
+<div id="pause"><h2 data-t="paused"></h2><div class="langs" role="group" data-al="lang"><button data-lang-btn="zh" lang="zh">中文</button><button data-lang-btn="en" lang="en">English</button><button data-lang-btn="fr" lang="fr">Français</button></div><button id="resume" data-t="resume"></button><button id="quit" data-t="quit"></button></div>
+<div id="final" hidden><h2 id="fTitle"></h2><p id="fSub"></p><div id="fTable"></div><footer><div class="langs" role="group" data-al="lang"><button data-lang-btn="zh" lang="zh">中文</button><button data-lang-btn="en" lang="en">English</button><button data-lang-btn="fr" lang="fr">Français</button></div><button id="again" data-t="again"></button><button id="fMenu" data-t="menu"></button></footer></div>
+<div id="rotate"><p data-t="rotate"></p></div>
+<script>/*VOICE*/</script>
+<script>/*JS*/</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+// Voice lines (Doubao TTS clips, embedded as base64 mp3 in window.__V[lang][speaker_key]). Announcer and squad radio have one channel each.
+import { Audio } from './audio.js';
+import { lang } from './i18n.js';
+const bufs = {}, ch = { N: { end: 0, src: null }, R: { end: 0, src: null } }; let bus = null, vol = .9, q = [], tm = 0; const said = {};
+async function clip(l, id) { const k = l + '/' + id; if (bufs[k]) return bufs[k]; const V = window.__V && window.__V[l], s = V && V[id]; if (!s) return null; const { ctx } = Audio.bus(), b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); const a = await new Promise((ok, no) => { const p = ctx.decodeAudioData(u.buffer, ok, no); if (p && p.catch) p.catch(no); }), d = a.getChannelData(0); let i = 0, e = d.length - 1; while (i < d.length && Math.abs(d[i]) < .012) i++; while (e > i && Math.abs(d[e]) < .008) e--; let pk = .05; for (let j = i; j < e; j++) pk = Math.max(pk, Math.abs(d[j])); return bufs[k] = { a, off: Math.max(0, i / a.sampleRate - .02), len: (e - i) / a.sampleRate + .06, g: Math.min(3, .85 / pk) }; }
+function chain() { if (bus) return bus; const A = Audio.bus(); if (!A) return null; const { ctx, out } = A, n = ctx.createGain(), r = ctx.createGain(), hp = ctx.createBiquadFilter(), lp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 330; lp.type = 'lowpass'; lp.frequency.value = 3600; r.connect(hp); hp.connect(lp); lp.connect(out); n.connect(out); bus = { ctx, N: n, R: r }; Voice.volume(vol); return bus; }
+const awake = b => b.ctx.state === 'running' ? true : Promise.race([b.ctx.resume().then(() => true, () => false), new Promise(r => setTimeout(r, 1500, false))]); // the first line comes right after the tap that unlocks audio
+async function start(c, id) { const b = chain(); if (!b || vol <= 0) return; ch[c].end = b.ctx.currentTime + 1.5; const mine = ch[c].id = {}; if (!await awake(b)) { ch[c].end = 0; return; } let k; try { k = await clip(lang(), id); } catch (e) { k = null; } if (ch[c].id !== mine) return; if (!k || b.ctx.state !== 'running') { ch[c].end = 0; return; } const s = b.ctx.createBufferSource(), g = b.ctx.createGain(); s.buffer = k.a; g.gain.value = k.g; s.connect(g); g.connect(b[c]); if (c === 'R') Audio.play('squelch', { gain: .1 * vol }); s.start(0, k.off, k.len); ch[c].src = s; ch[c].end = b.ctx.currentTime + k.len; Voice.log.push(lang() + '/' + id); if (Voice.log.length > 60) Voice.log.shift(); }
+const pump = () => { clearTimeout(tm); if (!q.length) return; const b = chain(); if (!b) { q = []; return; } const w = ch.N.end - b.ctx.currentTime; if (w <= 0) start('N', q.shift()); if (q.length) tm = setTimeout(pump, Math.max(60, (ch.N.end - b.ctx.currentTime) * 1000 + 80)); };
+export const Voice = {
+  log: [],
+  volume(v) { vol = v; if (bus) { bus.N.gain.value = v * 1.1; bus.R.gain.value = v * 1.25; } },
+  announce(k) { if (q.length > 2) q.shift(); q.push('N_' + k); pump(); },
+  // returns true when the line may be shown / spoken; quiet lines are dropped while the radio is busy
+  radio(who, k, gap = 6) { const b = chain(), now = performance.now() / 1000, id = who + '_' + k; if (now - (said[id] || -99) < gap) return false; if (b && b.ctx.currentTime < ch.R.end + .15) return false; said[id] = now; start('R', id); return true; },
+  stop() { q = []; clearTimeout(tm); for (const c of ['N', 'R']) { try { ch[c].src && ch[c].src.stop(); } catch (e) { } ch[c].src = null; ch[c].id = null; ch[c].end = 0; } for (const k in said) delete said[k]; },
+};

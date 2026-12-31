@@ -1,0 +1,9 @@
+{
+  "name": "scorchline",
+  "productName": "Scorchline",
+  "version": "1.0.0",
+  "description": "Scorchline 3D tactical shooter",
+  "main": "main.js",
+  "private": true,
+  "author": "Hengne Li <lihengne@gmail.com>"
+}
