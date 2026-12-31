@@ -5,5 +5,6 @@
   "description": "Scorchline 3D tactical shooter",
   "main": "main.js",
   "private": true,
-  "author": "Hengne Li <lihengne@gmail.com>"
+  "author": "Hengne Li <lihengne@gmail.com>",
+  "license": "MIT"
 }

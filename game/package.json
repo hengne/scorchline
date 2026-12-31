@@ -15,5 +15,6 @@
     "esbuild": "^0.28.2",
     "playwright": "^1.66.1"
   },
-  "author": "Hengne Li <lihengne@gmail.com>"
+  "author": "Hengne Li <lihengne@gmail.com>",
+  "license": "MIT"
 }

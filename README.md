@@ -55,3 +55,7 @@ cd game && npm install && node build.mjs   # writes game/dist/index.html
 Made by **Hengne Li** <lihengne@gmail.com>.
 
 Uses [three.js](https://threejs.org) (MIT); the desktop versions use [Electron](https://www.electronjs.org) (MIT). Voices are AI-generated with Doubao text-to-speech 2.0.
+
+## License
+
+[MIT](LICENSE) © 2026 Hengne Li

@@ -57,3 +57,7 @@ cd game && npm install && node build.mjs   # 生成 game/dist/index.html
 **Hengne Li** <lihengne@gmail.com>
 
 使用了 [three.js](https://threejs.org)（MIT），桌面版使用 [Electron](https://www.electronjs.org)（MIT）。配音由豆包语音合成 2.0 生成。
+
+## 许可证
+
+[MIT](LICENSE) © 2026 Hengne Li
